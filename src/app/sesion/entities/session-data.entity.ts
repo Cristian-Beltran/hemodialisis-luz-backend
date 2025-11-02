@@ -13,17 +13,25 @@ export class SessionData {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @ManyToOne(() => Session, (session) => session.records)
+  @ManyToOne(() => Session, (session) => session.records, {
+    onDelete: 'CASCADE',
+  })
   session: Session;
 
+  @Column('int')
+  pulse: number; // bpm
+
+  @Column('int')
+  oxygenSaturation: number; // % SpO2
+
   @Column('float')
-  lungCapacity: number; // voltajes +/- convertidos a valor clínico
+  temperatureC: number; // °C
 
   @Column('int')
-  pulse: number;
+  systolic: number; // mmHg
 
   @Column('int')
-  oxygenSaturation: number;
+  diastolic: number; // mmHg
 
   @CreateDateColumn()
   recordedAt: Date;
